@@ -1,0 +1,138 @@
+# Application Monitoring Platform — Project Scope
+
+**Status:** Planning  
+**Version:** 1.0
+
+## 1. Project Overview
+
+The Application Monitoring Platform is a full-stack web application designed to monitor application availability, track performance, and manage incidents through a centralized dashboard.
+
+The platform aims to help IT and development teams identify service disruptions, investigate performance issues, and manage incidents efficiently.
+
+## 2. Project Objectives
+
+- Monitor the availability of registered application endpoints.
+- Measure response times and HTTP status codes.
+- Display service health through a centralized dashboard.
+- Create, assign, track, and resolve incidents.
+- Maintain historical monitoring data.
+- Provide an intuitive interface for IT and support teams.
+
+## 3. Target Audience
+
+- Application Support Analysts
+- IT Support Professionals
+- Software Developers
+- IT Operations Teams
+- Technical Managers
+
+## 4. Functional Requirements
+
+### FR-01 — Authentication
+- Users can log in and log out.
+- User passwords must be securely hashed.
+- Protected pages require authentication.
+
+### FR-02 — Dashboard
+- Display the total number of monitored services.
+- Display operational and unavailable services.
+- Display active incidents.
+- Display average response time.
+- Show historical performance charts.
+
+### FR-03 — Service Management
+- Register a service with its name, description, and endpoint URL.
+- View registered services.
+- Edit and remove services.
+- Display each service's current health status.
+
+### FR-04 — Monitoring
+- Perform automated HTTP checks on registered endpoints.
+- Record response time and HTTP status code.
+- Store monitoring history.
+- Identify unavailable or slow services.
+
+### FR-05 — Incident Management
+- Create incidents manually.
+- Assign incidents to users.
+- Set incident severity and status.
+- Update and resolve incidents.
+- Maintain incident history.
+
+## 5. Non-Functional Requirements
+
+- Responsive interface for desktop and mobile.
+- Secure authentication and password storage.
+- Input validation on frontend and backend.
+- Clear error handling and loading states.
+- Modular and maintainable architecture.
+- Automated tests for critical functionality.
+- Protection against unsafe monitoring URLs and SSRF attacks.
+
+## 6. MVP Scope
+
+The first version will include:
+
+1. Authentication.
+2. Main monitoring dashboard.
+3. Service registration and management.
+4. Automated endpoint monitoring.
+5. Monitoring history.
+6. Basic incident management.
+
+Features such as Slack notifications, advanced role permissions, AI-powered analysis, and PDF reports are outside the initial MVP.
+
+## 7. Technology Stack
+
+**Frontend**
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- Recharts
+- Lucide React
+
+**Backend**
+- Python
+- FastAPI
+- SQLAlchemy
+
+**Database**
+- PostgreSQL
+
+**Authentication**
+- JWT
+
+**Testing**
+- Vitest
+- Playwright
+- Pytest
+
+**Infrastructure**
+- Docker
+- Git and GitHub
+- Vercel
+- Render (or equivalent backend hosting)
+
+## 8. Initial Architecture
+
+The application will use a separated frontend and backend architecture.
+
+- Frontend: responsible for the user interface and interactions.
+- Backend: responsible for authentication, business logic, monitoring operations, and API endpoints.
+- Database: stores users, services, incidents, and monitoring history.
+
+The backend will execute monitoring checks and persist their results.
+
+## 9. Acceptance Criteria
+
+The MVP will be considered complete when:
+
+- A user can authenticate successfully.
+- A user can register and manage monitored services.
+- The system can execute HTTP monitoring checks.
+- Monitoring results are saved in PostgreSQL.
+- The dashboard displays real monitoring data.
+- Users can create and manage incidents.
+- Critical application flows have automated tests.
+- The application can be deployed and accessed online.
