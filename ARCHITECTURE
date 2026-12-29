@@ -1,0 +1,80 @@
+# System Architecture
+
+## 1. Overview
+
+The Application Monitoring Platform follows a separated frontend and backend architecture.
+
+The frontend communicates with the backend through a REST API. The backend handles authentication, business logic, monitoring operations, and database communication.
+
+## 2. Main Components
+
+### Frontend
+- Next.js and React
+- TypeScript
+- Tailwind CSS
+- Recharts
+- Lucide React
+
+Responsibilities:
+- Render the user interface.
+- Manage user interactions.
+- Display monitoring data.
+- Communicate with backend API endpoints.
+
+### Backend
+- Python
+- FastAPI
+- SQLAlchemy
+
+Responsibilities:
+- Handle authentication.
+- Validate incoming requests.
+- Manage services and incidents.
+- Execute monitoring checks.
+- Store and retrieve application data.
+
+### Database
+- PostgreSQL
+
+Initial data entities:
+- Users
+- Services
+- Incidents
+- MonitoringChecks
+
+## 3. Monitoring Workflow
+
+1. A user registers a service endpoint.
+2. The backend validates the submitted URL.
+3. The service is stored in PostgreSQL.
+4. The monitoring engine periodically checks the endpoint.
+5. The engine records availability, HTTP status code, and response time.
+6. The frontend retrieves monitoring information through the REST API.
+7. The dashboard displays the latest results and historical data.
+
+## 4. API Communication
+
+The frontend communicates with the backend using HTTP requests and JSON responses.
+
+Initial API resource groups:
+
+- `/api/auth` — Authentication
+- `/api/services` — Service management
+- `/api/incidents` — Incident management
+- `/api/monitoring` — Monitoring results
+
+## 5. Security Considerations
+
+- Passwords must be stored using secure password hashing.
+- Authentication tokens must be validated by protected endpoints.
+- All incoming data must be validated.
+- Monitoring URLs must be checked to prevent Server-Side Request Forgery (SSRF).
+- Private and internal IP addresses must not be accessible through monitoring requests.
+
+## 6. Future Improvements
+
+- Role-based access control (RBAC).
+- Email and Slack notifications.
+- Advanced monitoring reports.
+- AI-assisted incident analysis.
+- Background task scheduling and monitoring workers.
